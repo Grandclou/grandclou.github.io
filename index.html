@@ -1,5 +1,361 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>I'm Flying! — Big Nail Production</title><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px">
-<h1>I'm Flying!</h1><p>Easy to fly. Hard to land. A small plane game for iPhone by Big Nail Production.</p>
-<p><a href="https://apps.apple.com/nz/app/id6843500395">Get it on the App Store</a> · <a href="https://claude.ai/artifact/TzM8mpGHHBKk7LfefSfWa1">Privacy policy and support</a></p>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I'm Flying! · Easy to fly. Hard to land.</title>
+<meta name="claude:search" content="Website for I'm Flying!, a cartoon plane landing game for iPhone by Big Nail Production. Shows the trailer, screenshots, 8 worlds, 10 planes and a pilot merch shop, with an App Store download button. Bright sky-blue mobile game landing page, English and French.">
+<meta name="description" content="I'm Flying! is a free plane game for iPhone: fly low over the hills, grab fuel and touch down softly on every runway. Easy to fly. Hard to land.">
+<meta property="og:title" content="I'm Flying! · Easy to fly. Hard to land.">
+<meta property="og:description" content="Fly low. Grab fuel. Touch down softly. Free on iPhone.">
+<meta property="og:image" content="img/scene.webp">
+<meta name="theme-color" content="#4fb3f0">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+@font-face{font-family:Lilita;src:url(lilita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fredoka;src:url(fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{
+  --navy:#1c2752;--ink:#26315c;--sky:#4fb3f0;--sky2:#bfe6ff;
+  --orange:#ff9a1f;--orange2:#f36d00;--blue:#3d8bf2;--blue2:#2163d6;
+  --purple:#a65cf0;--purple2:#7a33d4;--green:#4fcf55;--green2:#2fa63a;
+  --yellow:#ffd23a;--cream:#fff8e8;--grass:#7cc94a;
+  --r:22px;--max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Fredoka,system-ui,sans-serif;color:var(--ink);background:#eaf6ff;font-size:18px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.fr{display:none}
+body.lang-fr .fr{display:revert}
+body.lang-fr .en{display:none}
+
+/* game-style titles: white letters, navy outline */
+.t{font-family:Lilita,Fredoka,sans-serif;font-weight:400;letter-spacing:.5px;color:#fff;
+  -webkit-text-stroke:0;text-shadow:
+  0 3px 0 var(--navy),3px 0 0 var(--navy),-3px 0 0 var(--navy),0 -3px 0 var(--navy),
+  2px 2px 0 var(--navy),-2px 2px 0 var(--navy),2px -2px 0 var(--navy),-2px -2px 0 var(--navy),
+  0 6px 0 rgba(28,39,82,.35)}
+h2.t{font-size:clamp(34px,5.2vw,56px);line-height:1.05;text-align:center;margin-bottom:12px}
+.lead{text-align:center;max-width:640px;margin:0 auto 34px;font-size:clamp(17px,2vw,20px);font-weight:500}
+
+/* game buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;cursor:pointer;
+  font-family:Lilita,Fredoka,sans-serif;color:#fff;font-size:24px;letter-spacing:.5px;
+  padding:14px 30px;border-radius:18px;border:3px solid var(--navy);
+  background:linear-gradient(#ffb347,var(--orange) 45%,var(--orange2));
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 6px 0 #b84c00,0 6px 0 3px var(--navy);
+  text-shadow:0 2px 0 rgba(28,39,82,.55);transition:transform .08s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 2px 0 #b84c00,0 2px 0 3px var(--navy)}
+.btn small{display:block;font-family:Fredoka;font-weight:600;font-size:13px;opacity:.95;letter-spacing:0;text-shadow:none}
+.btn .big{display:block;line-height:1}
+.btn svg{width:30px;height:30px;flex:none;fill:#fff;filter:drop-shadow(0 2px 0 rgba(28,39,82,.5))}
+.btn.blue{background:linear-gradient(#6aaeff,var(--blue) 45%,var(--blue2));box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 6px 0 #1747a3,0 6px 0 3px var(--navy)}
+.btn.green{background:linear-gradient(#7fe585,var(--green) 45%,var(--green2));box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 6px 0 #1f7d28,0 6px 0 3px var(--navy)}
+.btn.sm{font-size:18px;padding:8px 16px;border-radius:14px}
+.btn.grey{background:linear-gradient(#d9dee8,#b9c1d0);color:#fff;cursor:default}
+.btn.grey,.btn.grey:active{box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 5px 0 #8c95a8,0 5px 0 3px var(--navy);text-shadow:0 2px 0 rgba(28,39,82,.35)}
+.btn.grey:hover{transform:none}
+
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;padding:10px 0;transition:background .25s,box-shadow .25s}
+.bar.on{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:0 3px 0 rgba(28,39,82,.12)}
+.bar .wrap{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:12px;border:3px solid var(--navy)}
+.brand span{font-family:Lilita;font-size:24px;color:var(--navy)}
+.bar:not(.on) .brand span{color:#fff;text-shadow:0 2px 0 var(--navy),2px 0 0 var(--navy),-2px 0 0 var(--navy),0 -2px 0 var(--navy)}
+.nav{display:flex;gap:6px}
+.nav a{font-family:Lilita;text-decoration:none;font-size:18px;padding:6px 12px;border-radius:12px;color:var(--navy)}
+.bar:not(.on) .nav a{color:#fff;text-shadow:0 2px 0 var(--navy),1.5px 0 0 var(--navy),-1.5px 0 0 var(--navy),0 -1.5px 0 var(--navy)}
+.nav a:hover{background:rgba(255,255,255,.35)}
+.lang{font-family:Lilita;font-size:17px;background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:12px;padding:4px 10px;cursor:pointer;box-shadow:0 3px 0 var(--navy)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:url(img/hero.webp) center 70%/cover no-repeat;padding:110px 20px 70px;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,#eaf6ff)}
+.hero .in{position:relative;z-index:2;max-width:760px}
+.hero .logo{width:min(560px,86vw);margin:0 auto;filter:drop-shadow(0 10px 0 rgba(28,39,82,.18));animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-.6deg)}}
+.slogan{font-size:clamp(30px,5vw,50px);margin:6px 0 24px}
+.avail{margin-top:22px;font-weight:600;color:var(--navy);background:rgba(255,255,255,.85);display:inline-block;padding:6px 16px;border-radius:999px;border:2px solid var(--navy);font-size:15px}
+.cloud{position:absolute;z-index:1;width:160px;height:56px;background:#fff;border-radius:60px;opacity:.9;animation:drift linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud:before{width:70px;height:70px;top:-34px;left:24px}.cloud:after{width:90px;height:90px;top:-48px;left:62px}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(110vw)}}
+.flyby{position:absolute;z-index:1;top:22%;width:120px;animation:fly 16s linear infinite}
+@keyframes fly{0%{transform:translate(-160px,30px) rotate(-4deg)}50%{transform:translate(55vw,-20px) rotate(2deg)}100%{transform:translate(110vw,40px) rotate(-3deg)}}
+
+section{padding:80px 0}
+.sky{background:linear-gradient(#eaf6ff,#d4ecff)}
+
+/* intro: trailer + text */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.phone{position:relative;max-width:380px;margin:0 auto;border:5px solid var(--navy);border-radius:28px;overflow:hidden;background:#000;box-shadow:0 10px 0 rgba(28,39,82,.25)}
+.phone video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.intro h2{text-align:left}
+.steps{list-style:none;display:grid;gap:14px;margin:20px 0 30px}
+.steps li{display:flex;gap:14px;align-items:center;background:#fff;border:3px solid var(--navy);border-radius:18px;padding:12px 16px;font-weight:600;box-shadow:0 4px 0 var(--navy)}
+.steps b{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:Lilita;font-weight:400;font-size:22px;color:#fff;border:3px solid var(--navy)}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border:3px solid var(--navy);border-radius:var(--r);padding:22px 18px;text-align:center;box-shadow:0 6px 0 var(--navy)}
+.card img{width:84px;height:84px;object-fit:contain;margin:0 auto 10px}
+.card h3{font-family:Lilita;font-weight:400;font-size:24px;color:var(--navy);margin-bottom:6px}
+.card p{font-size:16px}
+.grade{display:inline-block;margin-top:10px;font-family:Lilita;color:#fff;background:var(--green);border:2px solid var(--navy);border-radius:10px;padding:2px 10px;font-size:15px}
+
+/* screenshots */
+.shots-sec{background:linear-gradient(var(--blue),var(--blue2));border-top:4px solid var(--navy);border-bottom:4px solid var(--navy)}
+.shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20px 26px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.shots figure{flex:none;width:min(78vw,640px);scroll-snap-align:center}
+.shots img{width:100%;border:5px solid var(--navy);border-radius:24px;background:#fff;box-shadow:0 8px 0 rgba(28,39,82,.5)}
+.shots figcaption{font-family:Lilita;color:#fff;font-size:20px;text-align:center;margin-top:12px;text-shadow:0 2px 0 var(--navy)}
+.arrows{display:flex;justify-content:center;gap:14px;margin-top:4px}
+.arrows button{width:54px;height:54px;border-radius:50%;border:3px solid var(--navy);background:#fff;cursor:pointer;box-shadow:0 4px 0 var(--navy);font-family:Lilita;font-size:26px;color:var(--navy)}
+.arrows button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+
+/* worlds */
+.worlds-sec{background:linear-gradient(var(--purple),var(--purple2));border-bottom:4px solid var(--navy)}
+.worlds{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.world{background:#fff;border:3px solid var(--navy);border-radius:var(--r);overflow:hidden;box-shadow:0 6px 0 var(--navy)}
+.world .pic{position:relative;aspect-ratio:16/9;background-size:cover;background-position:center}
+.world .tag{position:absolute;top:8px;right:8px;font-family:Lilita;font-size:14px;color:var(--navy);background:var(--yellow);border:2px solid var(--navy);border-radius:10px;padding:1px 8px}
+.world .num{position:absolute;top:8px;left:8px;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--navy);display:grid;place-items:center;font-family:Lilita;font-size:16px;color:var(--navy)}
+.world .tx{padding:10px 14px 14px}
+.world h3{font-family:Lilita;font-weight:400;font-size:22px;color:var(--navy)}
+.world p{font-size:14.5px;line-height:1.3}
+
+/* hangar */
+.hangar{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.plane{background:#fff;border:3px solid var(--navy);border-radius:20px;padding:12px;text-align:center;box-shadow:0 5px 0 var(--navy);transition:transform .15s}
+.plane:hover{transform:translateY(-4px) rotate(-1deg)}
+.plane .pp{background:linear-gradient(#bfe6ff,#e9f6ff);border-radius:14px;aspect-ratio:7/4;display:grid;place-items:center;padding:6px}
+.plane .pp img{max-height:100%;width:auto;object-fit:contain}
+.plane h3{font-family:Lilita;font-weight:400;font-size:19px;color:var(--navy);margin-top:8px}
+.plane p{font-size:13px;line-height:1.25}
+
+/* merch */
+.merch-sec{background:linear-gradient(#fff3d6,#ffe1a8);border-top:4px solid var(--navy);border-bottom:4px solid var(--navy)}
+.merch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.item{background:#fff;border:3px solid var(--navy);border-radius:var(--r);padding:16px;text-align:center;box-shadow:0 6px 0 var(--navy);display:flex;flex-direction:column}
+.item .mock{aspect-ratio:1;border-radius:16px;background:linear-gradient(#cfeaff,#eef8ff);display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:12px}
+.item h3{font-family:Lilita;font-weight:400;font-size:22px;color:var(--navy)}
+.item .price{font-family:Lilita;font-size:22px;color:var(--orange2);margin:4px 0 12px}
+.item .btn{margin-top:auto;width:100%}
+.item .photo{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 6px 0 rgba(28,39,82,.15));transition:transform .2s}
+.item:hover .photo{transform:scale(1.05) rotate(-2deg)}
+.soon{position:absolute;top:10px;left:-34px;transform:rotate(-35deg);background:var(--yellow);border-block:2px solid var(--navy);font-family:Lilita;font-size:13px;color:var(--navy);padding:2px 40px}
+.notify{margin-top:30px;text-align:center;font-weight:600}
+
+/* final cta */
+.cta{background:linear-gradient(#5fc0f5,#9fdcff);padding:80px 0;border-bottom:4px solid var(--navy)}
+.cta .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center;text-align:center}
+.cta .scene{width:100%;border:5px solid var(--navy);border-radius:28px;box-shadow:0 8px 0 rgba(28,39,82,.35)}
+.cta img.ic{width:110px;height:110px;border-radius:26px;border:4px solid var(--navy);margin:0 auto 14px;box-shadow:0 6px 0 var(--navy)}
+
+footer{background:var(--navy);color:#cfd8f5;padding:40px 0 calc(40px + env(safe-area-inset-bottom));font-size:15px}
+footer .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+footer img{width:84px;border-radius:16px}
+footer .links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:#fff;font-weight:600}
+
+/* tablet */
+@media (max-width:1000px){
+  .feat,.worlds{grid-template-columns:repeat(2,1fr)}
+  .merch{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cta .in{grid-template-columns:1fr;text-align:center}
+  .hangar{grid-template-columns:repeat(3,1fr)}
+  .intro{grid-template-columns:1fr;gap:34px}
+  .intro h2,.intro .txt{text-align:center}
+  .steps{max-width:520px;margin-left:auto;margin-right:auto;text-align:left}
+}
+/* phone */
+@media (max-width:640px){
+  body{font-size:17px}
+  section{padding:56px 0}
+  .nav{display:none}
+  .brand span{font-size:20px}
+  .bar .btn.sm{font-size:15px;padding:7px 12px}
+  .hero{padding-top:90px}
+  .btn{font-size:21px;padding:12px 22px}
+  .feat{grid-template-columns:1fr}
+  .worlds{grid-template-columns:1fr 1fr;gap:12px}
+  .world h3{font-size:18px}.world p{font-size:13px}.world .tx{padding:8px 10px 10px}
+  .hangar{grid-template-columns:1fr 1fr;gap:12px}
+  .merch{grid-template-columns:1fr 1fr;gap:12px}
+  .item:last-child:nth-child(odd){grid-column:span 2;width:calc(50% - 6px);justify-self:center}
+  .item{padding:10px}.item h3{font-size:18px}.item .price{font-size:18px}
+  .item .btn{font-size:15px;padding:8px}
+  .shots figure{width:86vw}
+  footer .links{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icon.png" alt=""><span>I'm Flying!</span></a>
+    <nav class="nav">
+      <a href="#game"><span class="en">The game</span><span class="fr">Le jeu</span></a>
+      <a href="#worlds"><span class="en">Worlds</span><span class="fr">Mondes</span></a>
+      <a href="#hangar"><span class="en">Hangar</span><span class="fr">Hangar</span></a>
+      <a href="#shop"><span class="en">Shop</span><span class="fr">Boutique</span></a>
+    </nav>
+    <button class="lang" id="lang" aria-label="Language">FR</button>
+    <a class="btn sm" href="https://apps.apple.com/nz/app/id6843500395"><span class="en">Play free</span><span class="fr">Joue gratis</span></a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="cloud" style="top:12%;animation-duration:60s;animation-delay:-20s"></div>
+  <div class="cloud" style="top:30%;transform:scale(.7);animation-duration:85s;animation-delay:-50s"></div>
+  <img class="flyby" src="img/p_moustique.webp" alt="">
+  <div class="in">
+    <h1><img class="logo" src="img/logo.webp" alt="I'm Flying!"></h1>
+    <p class="t slogan"><span class="en">Easy to fly. Hard to land.</span><span class="fr">Facile à piloter. Dur à poser.</span></p>
+    <a class="btn" href="https://apps.apple.com/nz/app/id6843500395">
+      <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+      <span><small><span class="en">Download free on the</span><span class="fr">Gratuit sur l'</span></small><span class="big">App Store</span></span>
+    </a>
+    <div><span class="avail"><span class="en">Now on iPhone in New Zealand · more countries soon</span><span class="fr">Sur iPhone en Nouvelle-Zélande · d'autres pays bientôt</span></span></div>
+  </div>
+</section>
+
+<section id="game">
+  <div class="wrap intro">
+    <div class="phone"><video id="trailer" data-src="img/trailer.mp4" poster="img/trailer.jpg" muted loop playsinline preload="none" aria-label="Game trailer"></video></div>
+    <div class="txt">
+      <h2 class="t"><span class="en">Can you land it?</span><span class="fr">Es-tu capable de le poser?</span></h2>
+      <p style="font-weight:500"><span class="en">Take off, fly low over the hills and touch down softly on every runway before your tank runs dry. Every landing is graded by how gently you touch the ground.</span><span class="fr">Décolle, vole bas au-dessus des collines et pose-toi tout doucement sur chaque piste avant que ton réservoir soit vide. Chaque atterrissage est noté selon ta douceur.</span></p>
+      <ul class="steps">
+        <li><b style="background:var(--orange)">1</b><span class="en">Hold the throttle to fly</span><span class="fr">Tiens les gaz pour voler</span></li>
+        <li><b style="background:var(--blue)">2</b><span class="en">Raise or lower the nose</span><span class="fr">Monte ou baisse le nez</span></li>
+        <li><b style="background:var(--green)">3</b><span class="en">Touch down under 120 ft/min: PERFECT!</span><span class="fr">Pose-toi à moins de 120 ft/min : PARFAIT!</span></li>
+      </ul>
+      <a class="btn green" href="https://apps.apple.com/nz/app/id6843500395"><span class="en">Play for free</span><span class="fr">Joue gratuitement</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sky" style="padding-top:20px">
+  <div class="wrap">
+    <h2 class="t"><span class="en">Why pilots love it</span><span class="fr">Pourquoi les pilotes l'adorent</span></h2>
+    <p class="lead"><span class="en">A small, honest flying game. No account, no forced ads between flights.</span><span class="fr">Un petit jeu d'avion honnête. Pas de compte, pas de pubs forcées entre les vols.</span></p>
+    <div class="feat">
+      <div class="card"><img src="img/ic_wing.webp" alt=""><h3><span class="en">Fly low</span><span class="fr">Vole bas</span></h3><p><span class="en">Skim the grass, dodge obstacles and never miss a runway.</span><span class="fr">Frôle le gazon, évite les obstacles et ne manque aucune piste.</span></p></div>
+      <div class="card"><img src="img/ic_fuel.webp" alt=""><h3><span class="en">Tight fuel</span><span class="fr">Essence serrée</span></h3><p><span class="en">Grab every fuel can. Land to refuel. Plan your flight.</span><span class="fr">Attrape chaque bidon. Pose-toi pour faire le plein. Planifie ton vol.</span></p></div>
+      <div class="card"><img src="img/ic_star.webp" alt=""><h3><span class="en">Graded landings</span><span class="fr">Atterrissages notés</span></h3><p><span class="en">Too hard and the gear breaks. Gentle and you score big.</span><span class="fr">Trop dur, le train casse. Tout doux, gros points.</span></p><span class="grade">PERFECT!</span></div>
+      <div class="card"><img src="img/ic_trophy.webp" alt=""><h3><span class="en">Unlock it all</span><span class="fr">Débloque tout</span></h3><p><span class="en">Finish a world to open the next. Upgrade your planes in the hangar.</span><span class="fr">Finis un monde pour ouvrir le suivant. Améliore tes avions au hangar.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="shots-sec">
+  <div class="wrap"><h2 class="t"><span class="en">In the cockpit</span><span class="fr">Dans le cockpit</span></h2></div>
+  <div class="shots" id="shots">
+    <figure><img src="img/shot1.webp" alt="Home screen" loading="lazy"><figcaption><span class="en">Ready for take-off</span><span class="fr">Prêt pour le décollage</span></figcaption></figure>
+    <figure><img src="img/shot3.webp" alt="Flying" loading="lazy"><figcaption><span class="en">Fly low, find the runway</span><span class="fr">Vole bas, trouve la piste</span></figcaption></figure>
+    <figure><img src="img/shot2.webp" alt="Landing" loading="lazy"><figcaption><span class="en">Touch down softly</span><span class="fr">Pose-toi en douceur</span></figcaption></figure>
+    <figure><img src="img/shot4.webp" alt="Hangar" loading="lazy"><figcaption><span class="en">Upgrade in the hangar</span><span class="fr">Améliore au hangar</span></figcaption></figure>
+    <figure><img src="img/shot5.webp" alt="Maps" loading="lazy"><figcaption><span class="en">Open new worlds</span><span class="fr">Ouvre de nouveaux mondes</span></figcaption></figure>
+  </div>
+  <div class="arrows"><button data-d="-1" aria-label="Previous">‹</button><button data-d="1" aria-label="Next">›</button></div>
+</section>
+
+<section class="worlds-sec" id="worlds">
+  <div class="wrap">
+    <h2 class="t"><span class="en">8 worlds to conquer</span><span class="fr">8 mondes à conquérir</span></h2>
+    <p class="lead t" style="font-size:20px"><span class="en">Each one harder than the last.</span><span class="fr">Chacun plus dur que le précédent.</span></p>
+    <div class="worlds">
+      <div class="world"><div class="pic" style="background-image:url(img/w_prairie.webp)"><span class="num">1</span></div><div class="tx"><h3>Prairie</h3><p><span class="en">Gentle hills and long runways.</span><span class="fr">Collines douces et grandes pistes.</span></p></div></div>
+      <div class="world"><div class="pic" style="background-image:url(img/w_canyon.webp)"><span class="num">2</span><span class="tag">×1.4</span></div><div class="tx"><h3>Canyon</h3><p><span class="en">Tall red cliffs and shorter runways.</span><span class="fr">Hautes falaises rouges et pistes plus courtes.</span></p></div></div>
+      <div class="world"><div class="pic" style="background-image:url(img/w_automne.webp)"><span class="num">3</span><span class="tag">×1.7</span></div><div class="tx"><h3><span class="en">Maple Grove</span><span class="fr">Érablière</span></h3><p><span class="en">Fiery maples under the autumn sun.</span><span class="fr">Érables en feu sous le soleil d'automne.</span></p></div></div>
+      <div class="world"><div class="pic" style="background-image:url(img/w_glacier.webp)"><span class="num">4</span><span class="tag">×2</span></div><div class="tx"><h3>Glacier</h3><p><span class="en">Icy runways: the brakes slip!</span><span class="fr">Pistes glacées : les freins glissent!</span></p></div></div>
+      <div class="world"><div class="pic" style="background-image:url(img/w_dunes.webp)"><span class="num">5</span><span class="tag">×2.4</span></div><div class="tx"><h3><span class="en">Great Dunes</span><span class="fr">Grandes Dunes</span></h3><p><span class="en">Runways far apart: save your fuel!</span><span class="fr">Pistes très éloignées : garde ton essence!</span></p></div></div>
+      <div class="world"><div class="pic" style="background-image:url(img/w_archipel.webp)"><span class="num">6</span><span class="tag">×2.8</span></div><div class="tx"><h3><span class="en">Archipelago</span><span class="fr">Archipel</span></h3><p><span class="en">Small islands, short runways. Mind the water!</span><span class="fr">Petites îles, pistes courtes. Gare à l'eau!</span></p></div></div>
+      <div class="world"><div class="pic" style="background-image:url(img/w_volcan.webp)"><span class="num">7</span><span class="tag">×3.3</span></div><div class="tx"><h3><span class="en">Volcano</span><span class="fr">Volcan</span></h3><p><span class="en">Fiery mountains and short runways. For the pros!</span><span class="fr">Montagnes de feu et pistes courtes. Pour les pros!</span></p></div></div>
+      <div class="world"><div class="pic" style="background-image:url(img/w_aurore.webp)"><span class="num">8</span><span class="tag">×4</span></div><div class="tx"><h3><span class="en">Northern Lights</span><span class="fr">Aurore boréale</span></h3><p><span class="en">The polar night: ice and a magic sky.</span><span class="fr">La nuit polaire : glace et ciel magique.</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sky" id="hangar">
+  <div class="wrap">
+    <h2 class="t"><span class="en">10 planes in the hangar</span><span class="fr">10 avions au hangar</span></h2>
+    <p class="lead"><span class="en">From a little yellow Cuckoo to a four-engine giant. Each one flies differently.</span><span class="fr">Du petit Coucou jaune jusqu'au géant à quatre moteurs. Chacun vole à sa façon.</span></p>
+    <div class="hangar">
+      <div class="plane"><div class="pp"><img src="img/p_coucou.webp" alt=""></div><h3><span class="en">Cuckoo</span><span class="fr">Coucou</span></h3><p><span class="en">Your first plane</span><span class="fr">Ton premier avion</span></p></div>
+      <div class="plane"><div class="pp"><img src="img/p_moustique.webp" alt=""></div><h3><span class="en">Mosquito</span><span class="fr">Moustique</span></h3><p><span class="en">Nimble, lands on a dime</span><span class="fr">Agile, se pose sur un 10 cents</span></p></div>
+      <div class="plane"><div class="pp"><img src="img/p_pelican.webp" alt=""></div><h3><span class="en">Pelican</span><span class="fr">Pélican</span></h3><p><span class="en">Bush plane, big tank</span><span class="fr">Avion de brousse, gros réservoir</span></p></div>
+      <div class="plane"><div class="pp"><img src="img/p_biplan.webp" alt=""></div><h3><span class="en">Old Wolf</span><span class="fr">Vieux Loup</span></h3><p><span class="en">Aerobatic biplane</span><span class="fr">Biplan de voltige</span></p></div>
+      <div class="plane"><div class="pp"><img src="img/p_colibri.webp" alt=""></div><h3><span class="en">Hummingbird</span><span class="fr">Colibri</span></h3><p><span class="en">Little racer</span><span class="fr">Petit avion de course</span></p></div>
+      <div class="plane"><div class="pp"><img src="img/p_fusee.webp" alt=""></div><h3><span class="en">Rocket</span><span class="fr">Fusée</span></h3><p><span class="en">Fast and slippery</span><span class="fr">Rapide et glissant</span></p></div>
+      <div class="plane"><div class="pp"><img src="img/p_castor.webp" alt=""></div><h3><span class="en">Beaver</span><span class="fr">Castor</span></h3><p><span class="en">Chubby cargo plane</span><span class="fr">Cargo tout rond</span></p></div>
+      <div class="plane"><div class="pp"><img src="img/p_liner.webp" alt=""></div><h3><span class="en">Big Blue</span><span class="fr">Grand Bleu</span></h3><p><span class="en">The jumbo</span><span class="fr">Le gros porteur</span></p></div>
+      <div class="plane"><div class="pp"><img src="img/p_eclair.webp" alt=""></div><h3><span class="en">Lightning</span><span class="fr">Éclair</span></h3><p><span class="en">The fastest of all</span><span class="fr">Le plus rapide de tous</span></p></div>
+      <div class="plane"><div class="pp"><img src="img/p_albatros.webp" alt=""></div><h3><span class="en">Albatross</span><span class="fr">Albatros</span></h3><p><span class="en">The propeller giant</span><span class="fr">Le géant à hélices</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="merch-sec" id="shop">
+  <div class="wrap">
+    <h2 class="t"><span class="en">Pilot shop</span><span class="fr">Boutique du pilote</span></h2>
+    <p class="lead"><span class="en">Wear your wings. Official I'm Flying! gear.</span><span class="fr">Porte tes ailes. Articles officiels I'm Flying!</span></p>
+    <div class="merch" id="merch"></div>
+    <p class="notify" id="shopnote"><span class="en">The shop opens soon.</span><span class="fr">La boutique ouvre bientôt.</span></p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap in">
+    <img class="scene" src="img/scene.webp" alt="The little yellow Cuckoo landing on a countryside runway" loading="lazy">
+    <div>
+      <img class="ic" src="img/icon.png" alt="">
+      <h2 class="t"><span class="en">Ready to fly?</span><span class="fr">Prêt à voler?</span></h2>
+      <p class="t" style="font-size:22px;margin-bottom:26px"><span class="en">Free on iPhone</span><span class="fr">Gratuit sur iPhone</span></p>
+      <a class="btn" href="https://apps.apple.com/nz/app/id6843500395">
+      <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+      <span><small><span class="en">Download free on the</span><span class="fr">Gratuit sur l'</span></small><span class="big">App Store</span></span>
+    </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="img/bignail.webp" alt="Big Nail Production">
+    <div>© 2026 Big Nail Production<br><span class="en">Made with love for pilots of all ages.</span><span class="fr">Fait avec amour pour les pilotes de tous âges.</span></div>
+    <div class="links">
+      <a href="https://claude.ai/artifact/TzM8mpGHHBKk7LfefSfWa1"><span class="en">Privacy policy</span><span class="fr">Confidentialité</span></a>
+      <a href="https://apps.apple.com/nz/app/id6843500395">App Store</a>
+    </div>
+  </div>
+</footer>
+
+<script src="shop.js"></script>
+<script>
+(function(){
+  var b=document.body,btn=document.getElementById('lang');
+  function set(l){b.classList.toggle('lang-fr',l==='fr');document.documentElement.lang=l;btn.textContent=l==='fr'?'EN':'FR';try{localStorage.setItem('lang',l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  set(saved||((navigator.language||'').slice(0,2)==='fr'?'fr':'en'));
+  btn.onclick=function(){set(b.classList.contains('lang-fr')?'en':'fr')};
+  var bar=document.getElementById('bar');
+  function sc(){bar.classList.toggle('on',scrollY>60)} addEventListener('scroll',sc,{passive:true});sc();
+  var v=document.getElementById('trailer');
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(function(){})}else if(v.src)v.pause()})},{rootMargin:'200px'}).observe(v)}else{v.src=v.dataset.src;v.play()}
+  var s=document.getElementById('shots');
+  document.querySelectorAll('.arrows button').forEach(function(x){x.onclick=function(){var f=s.querySelector('figure');s.scrollBy({left:(f.offsetWidth+22)*+x.dataset.d,behavior:'smooth'})}});
+})();
+</script>
+</body>
+</html>
